@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مساحة خاصة لشوشو ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg1: #0f0c29;
+      --bg2: #302b63;
+      --bg3: #24243e;
+      --accent: #ff4b7d;
+      --accent-hover: #ff2a65;
+      --card: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.15);
+      --text: #ffffff;
+      --muted: #d1cde0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 75, 125, 0.18);
+      color: #ff85a7;
+      border: 1px solid rgba(255, 75, 125, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .section-box {
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #ffd1df;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: all 0.25s ease;
+      text-align: center;
+    }
+
+    .opt-btn:hover {
+      background: rgba(255, 75, 125, 0.18);
+      border-color: var(--accent);
+    }
+
+    .opt-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(255, 75, 125, 0.35);
+    }
+
+    textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 0.95rem;
+      resize: vertical;
+      min-height: 85px;
+      outline: none;
+      transition: border-color 0.25s;
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .voice-area {
+      text-align: center;
+      padding: 10px 0 4px;
+    }
+
+    .voice-hint {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    .record-btn {
+      background: linear-gradient(135deg, #ff4b7d, #ff758c);
+      color: white;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 25px rgba(255, 75, 125, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .record-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .record-btn.recording {
+      background: linear-gradient(135deg, #e11d48, #be123c);
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7); }
+      70% { box-shadow: 0 0 0 14px rgba(225, 29, 72, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+    }
+
+    .timer {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ff9eb8;
+      display: none;
+    }
+
+    .audio-preview {
+      margin-top: 14px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    audio {
+      width: 100%;
+      height: 40px;
+      border-radius: 10px;
+    }
+
+    .delete-audio {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #ffb4c8;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 8px;
+      background: #ffffff;
+      color: #1c1635;
+      border: none;
+      padding: 15px;
+      border-radius: 16px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .submit-btn:hover {
+      background: #ffe3ec;
+      transform: translateY(-1px);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <span class="badge">✨ مساحة خاصة لـ شوشو</span>
+    <h1>أهلاً شيخة.. هذا الموقع تسوّى عشانك 🤍</h1>
+    <p class="subtitle">
+      حبيت أسوي لك صفحة بسيطة تبقى ذكرى حلوة بيننا، وفي النهاية يهمني أعرف رأيك بكل صراحة وعفوية.
+    </p>
+
+    <!-- السؤال 1 -->
+    <div class="section-box">
+      <div class="section-title">1. كيف تقييمك لتصميم الموقع؟ ✨</div>
+      <div class="options" id="ratingOptions">
+        <button type="button" class="opt-btn" data-val="يجننن مررره 😍">يجننن مررره 😍</button>
+        <button type="button" class="opt-btn" data-val="حلو ورايق 🤍">حلو ورايق 🤍</button>
+        <button type="button" class="opt-btn" data-val="مرتب وجميل ✨">مرتب وجميل ✨</button>
+        <button type="button" class="opt-btn" data-val="أحلى هدية إلكترونية 💌">أحلى هدية 💌</button>
+      </div>
+    </div>
+
+    <!-- السؤال 2: تسجيل الصوت -->
+    <div class="section-box">
+      <div class="section-title">2. خلّينا نسمع رأيك بالموقع بصوتك 🎙️</div>
+      <div class="voice-area">
+        <p class="voice-hint">
+          اضغطي الزر وقولي رأيك بالموقع أو أي كلمة بخاطرك (اختياري ومتى ما كنتي مرتاحة تماماً).
+        </p>
+
+        <button type="button" class="record-btn" id="recordBtn">
+          <span id="recordIcon">🎙️</span>
+          <span id="recordText">اضغطي للتسجيل الصوتي</span>
+        </button>
+
+        <div class="timer" id="timer">00:00</div>
+
+        <div class="audio-preview" id="audioPreview">
+          <audio id="audioPlayer" controls></audio>
+          <button type="button" class="delete-audio" id="deleteAudioBtn">حذف التسجيل وإعادة المحاولة</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- السؤال 3: رسالة كتابية إضافية -->
+    <div class="section-box">
+      <div class="section-title">3. أو اكتبي أي ملاحظة تحبين تضيفينها ✍️</div>
+      <textarea id="textNote" placeholder="اكتبي اللي بخاطرك هنا..."></textarea>
+    </div>
+
+    <button type="button" class="submit-btn" id="submitBtn">إرسال الرأي 💌</button>
+    <div class="status-msg" id="statusMsg"></div>
+  </div>
+
+  <script>
+    const WEBHOOK_URL = "https://discord.com/api/webhooks/1575938495174942846/fqKYZLc7Gh8L4zULl7KZ1zRXdnMiWfjlhpPqLATy2tKuomqRLBR7qNNQLGV-Ll4t15zC";
+
+    // اختيار التقييم
+    let selectedRating = "لم يتم الاختيار";
+    document.querySelectorAll("#ratingOptions .opt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#ratingOptions .opt-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedRating = btn.dataset.val;
+      });
+    });
+
+    // متغيرات التسجيل الصوتي
+    let mediaRecorder;
+    let audioChunks = [];
+    let audioBlob = null;
+    let isRecording = false;
+    let timerInterval;
+    let seconds = 0;
+
+    const recordBtn = document.getElementById("recordBtn");
+    const recordText = document.getElementById("recordText");
+    const recordIcon = document.getElementById("recordIcon");
+    const timerEl = document.getElementById("timer");
+    const audioPreview = document.getElementById("audioPreview");
+    const audioPlayer = document.getElementById("audioPlayer");
+    const deleteAudioBtn = document.getElementById("deleteAudioBtn");
+
+    function updateTimer() {
+      seconds++;
+      const mins = String(Math.floor(seconds / 60)).padStart(2, "0");
+      const secs = String(seconds % 60).padStart(2, "0");
+      timerEl.textContent = `${mins}:${secs}`;
+    }
+
+    recordBtn.addEventListener("click", async () => {
+      if (!isRecording) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mediaRecorder = new MediaRecorder(stream);
+          audioChunks = [];
+
+          mediaRecorder.ondataavailable = event => {
+            if (event.data.size > 0) {
+              audioChunks.push(event.data);
+            }
+          };
+
+          mediaRecorder.onstop = () => {
+            audioBlob = new Blob(audioChunks, { type: "audio/webm" });
+            const audioUrl = URL.createObjectURL(audioBlob);
+            audioPlayer.src = audioUrl;
+            audioPreview.style.display = "flex";
+            stream.getTracks().forEach(track => track.stop());
+          };
+
+          mediaRecorder.start();
+          isRecording = true;
+          seconds = 0;
+          timerEl.textContent = "00:00";
+          timerEl.style.display = "block";
+          timerInterval = setInterval(updateTimer, 1000);
+
+          recordBtn.classList.add("recording");
+          recordIcon.textContent = "⏹️";
+          recordText.textContent = "إيقاف التسجيل";
+          audioPreview.style.display = "none";
+        } catch (err) {
+          alert("تعذّر الوصول للمايكروفون. تأكدي من السماح بالمايك في المتصفح أو افتحي الرابط عبر متصفح سفاري / كروم.");
+        }
+      } else {
+        mediaRecorder.stop();
+        isRecording = false;
+        clearInterval(timerInterval);
+        timerEl.style.display = "none";
+        recordBtn.classList.remove("recording");
+        recordIcon.textContent = "🎙️";
+        recordText.textContent = "تم التسجيل (اضغطي لإعادة التسجيل)";
+      }
+    });
+
+    deleteAudioBtn.addEventListener("click", () => {
+      audioBlob = null;
+      audioPlayer.src = "";
+      audioPreview.style.display = "none";
+      recordText.textContent = "اضغطي للتسجيل الصوتي";
+    });
+
+    // إرسال البيانات والصوت إلى Discord Webhook
+    const submitBtn = document.getElementById("submitBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    submitBtn.addEventListener("click", async () => {
+      const note = document.getElementById("textNote").value.trim();
+
+      if (selectedRating === "لم يتم الاختيار" && !audioBlob && !note) {
+        alert("اختاري تقييم أو سجلي صوتك أو اكتبي ملاحظة قبل الإرسال 🤍");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جاري الإرسال...";
+      statusMsg.style.display = "none";
+
+      const formData = new FormData();
+
+      const payload = {
+        username: "موقع شوشو 💌",
+        embeds: [
+          {
+            title: "✨ وصل رأي جديد من شوشو في الموقع!",
+            color: 16730997,
+            fields: [
+              { name: "🌟 تقييم الموقع", value: selectedRating, inline: false },
+              { name: "🎙️ التسجيل الصوتي", value: audioBlob ? "مرفق في الرسالة بالأعلى 🎧" : "لم يتم إرسال تسجيل صوتي", inline: false },
+              { name: "✍️ ملاحظة إضافية", value: note || "لا يوجد", inline: false }
+            ],
+            footer: { text: "تم الإرسال من موقع شوشو الخاص" },
+            timestamp: new Date().toISOString()
+          }
+        ]
+      };
+
+      formData.append("payload_json", JSON.stringify(payload));
+
+      if (audioBlob) {
+        formData.append("file", audioBlob, `shosho-voice-${Date.now()}.webm`);
+      }
+
+      try {
+        const res = await fetch(WEBHOOK_URL, {
+          method: "POST",
+          body: formData
+        });
+
+        if (res.ok) {
+          statusMsg.style.color = "#86efac";
+          statusMsg.textContent = "وصل رأيك بنجاح! شكراً من القلب يا شيخة 🤍✨";
+          statusMsg.style.display = "block";
+          submitBtn.textContent = "تم الإرسال بنجاح ✅";
+        } else {
+          throw new Error("Webhook Error");
+        }
+      } catch (e) {
+        statusMsg.style.color = "#fda4af";
+        statusMsg.textContent = "صار خطأ بسيط أثناء الإرسال، حاولي مرة ثانية.";
+        statusMsg.style.display = "block";
+        submitBtn.disabled = false;
+        submitBtn.textContent = "إرسال الرأي 💌";
+      }
+    });
+  </script>
+</body>
+</html>
